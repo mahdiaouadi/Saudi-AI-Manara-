@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منارة AI — منصة حوكمة الذكاء الاصطناعي</title>
+<style>
+  :root {
+    --navy: #1B2A41;
+    --slate: #3D5168;
+    --teal: #0FA3A3;
+    --teal-light: #E1F5EE;
+    --ice: #EDF2F4;
+    --white: #FFFFFF;
+    --muted: #6B7A8F;
+    --border: #DDE3EA;
+    --success: #27B060;
+    --warning: #E8A020;
+    --danger: #D94040;
+    --sidebar-w: 240px;
+    --topbar-h: 58px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #F2F4F7;
+    color: var(--navy);
+    font-size: 14px;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  #app { display: flex; min-height: 100vh; flex-direction: row-reverse; }
+
+  /* ─── SIDEBAR (right side in RTL) ─── */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: #fff;
+  }
+
+  .logo-text { color: #fff; font-size: 16px; font-weight: 600; }
+  .logo-sub  { color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 0.5px; }
+
+  .sidebar-user {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .user-info .name { color: #fff; font-size: 13px; font-weight: 500; }
+  .user-info .role { color: rgba(255,255,255,0.45); font-size: 11px; }
+
+  .sidebar-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+
+  .nav-section-label {
+    color: rgba(255,255,255,0.3);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 14px 20px 6px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-size: 13.5px;
+    border-right: 3px solid transparent;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); }
+  .nav-item.active {
+    background: rgba(15,163,163,0.15);
+    color: var(--teal);
+    border-right-color: var(--teal);
+    font-weight: 500;
+  }
+
+  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .nav-badge {
+    margin-right: auto;
+    background: var(--teal);
+    color: #fff;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 6px; border-radius: 10px;
+  }
+
+  .sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .dept-badge {
+    background: rgba(15,163,163,0.2);
+    color: var(--teal);
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 12px;
+    display: inline-block;
+  }
+
+  /* ─── MAIN ─── */
+  #main {
+    margin-right: var(--sidebar-w);
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+
+  /* ─── TOPBAR ─── */
+  #topbar {
+    height: var(--topbar-h);
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    position: sticky; top: 0; z-index: 50;
+    gap: 16px;
+    direction: rtl;
+  }
+
+  .topbar-title { font-size: 16px; font-weight: 600; color: var(--navy); flex: 1; text-align: right; }
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    padding: 7px 14px; border-radius: 7px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit;
+  }
+
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #0d9191; }
+  .btn-secondary { background: var(--ice); color: var(--navy); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: #e0e5ea; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: var(--ice); }
+  .btn-danger { background: #fdeaea; color: var(--danger); border: 1px solid #f5c0c0; }
+
+  /* ─── PAGE ─── */
+  .page { display: none; padding: 24px; flex: 1; }
+  .page.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 12px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.3px; margin-bottom: 12px;
+  }
+
+  /* ─── METRICS ─── */
+  .metrics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 20px; }
+
+  .metric-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+
+  .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  .metric-value { font-size: 28px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; direction: ltr; text-align: right; }
+  .metric-sub   { font-size: 12px; color: var(--success); margin-top: 4px; }
+  .metric-sub.warn { color: var(--warning); }
+
+  /* ─── GRIDS ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+  /* ─── TABLE ─── */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: right; font-size: 11px; font-weight: 600;
+    color: var(--muted);
+    padding: 10px 14px; background: var(--ice);
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--navy); text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8f9fb; }
+
+  /* ─── BADGES ─── */
+  .badge {
+    display: inline-flex; align-items: center;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 20px;
+  }
+  .badge-green  { background: #e6f7ee; color: #1a7a45; }
+  .badge-teal   { background: var(--teal-light); color: #0a6e6e; }
+  .badge-amber  { background: #fff4e0; color: #9a6200; }
+  .badge-red    { background: #fdeaea; color: #9a2020; }
+  .badge-navy   { background: var(--ice); color: var(--navy); }
+  .badge-slate  { background: #e8edf3; color: var(--slate); }
+
+  /* ─── PROGRESS BAR ─── */
+  .prog-bar { background: var(--ice); border-radius: 4px; height: 7px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; border-radius: 4px; background: var(--teal); float: right; }
+  .prog-fill.warn  { background: var(--warning); }
+  .prog-fill.danger { background: var(--danger); }
+
+  /* ─── CHAT ─── */
+  #chat-messages {
+    height: 340px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 16px;
+    background: var(--ice);
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .msg { display: flex; gap: 10px; max-width: 78%; }
+  .msg.user { align-self: flex-start; flex-direction: row-reverse; }
+  .msg.ai   { align-self: flex-end; }
+
+  .msg-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  .msg-avatar.ai   { background: var(--teal); color: #fff; }
+  .msg-avatar.user { background: var(--navy); color: #fff; }
+
+  .msg-bubble {
+    padding: 10px 14px; border-radius: 14px;
+    font-size: 13.5px; line-height: 1.6;
+  }
+
+  .msg.ai   .msg-bubble { background: #fff; border: 1px solid var(--border); color: var(--navy); }
+  .msg.user .msg-bubble { background: var(--navy); color: #fff; }
+
+  .chat-input-row { display: flex; gap: 10px; }
+
+  .chat-input {
+    flex: 1; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 13.5px; color: var(--navy);
+    background: #fff; outline: none;
+    font-family: inherit; direction: rtl; text-align: right;
+  }
+
+  .chat-input:focus { border-color: var(--teal); }
+
+  /* ─── TOGGLE ─── */
+  .toggle {
+    width: 36px; height: 20px; border-radius: 10px;
+    cursor: pointer; flex-shrink: 0; position: relative;
+    transition: background 0.2s;
+  }
+  .toggle.on  { background: var(--teal); }
+  .toggle.off { background: #c5cdd8; }
+  .toggle::after {
+    content: ''; position: absolute;
+    width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    top: 3px; transition: right 0.2s, left 0.2s;
+  }
+  .toggle.on::after  { right: 19px; left: auto; }
+  .toggle.off::after { right: 3px; left: auto; }
+
+  /* ─── RULE ROW ─── */
+  .rule-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rule-row:last-child { border-bottom: none; }
+
+  /* ─── DEPT ROW ─── */
+  .dept-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 90px 100px 90px;
+    align-items: center; gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    direction: rtl;
+  }
+  .dept-row:last-child { border-bottom: none; }
+  .dept-row.header {
+    background: var(--ice); font-size: 11px; font-weight: 600;
+    color: var(--muted); padding: 9px 16px;
+  }
+  .dept-name { font-weight: 500; font-size: 13px; color: var(--navy); }
+
+  /* ─── LOG ROW ─── */
+  .log-row {
+    display: grid;
+    grid-template-columns: 55px 130px 110px 1fr 90px 75px;
+    align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px; direction: rtl;
+  }
+  .log-row.header {
+    background: var(--ice); font-size: 11px; font-weight: 600;
+    color: var(--muted); padding: 9px 16px;
+  }
+  .log-row:last-child { border-bottom: none; }
+  .log-row:not(.header):hover { background: #f8f9fb; }
+
+  /* ─── CHARTS ─── */
+  .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 90px; }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--teal); }
+  .bar-label { font-size: 10px; color: var(--muted); }
+
+  .donut-wrap { display: flex; align-items: center; gap: 20px; direction: rtl; }
+  .donut {
+    width: 90px; height: 90px; border-radius: 50%;
+    flex-shrink: 0;
+    background: conic-gradient(var(--teal) 0% 45%, #3D5168 45% 70%, #89C2C2 70% 82%, #C5CDD8 82% 100%);
+    position: relative;
+  }
+  .donut::after {
+    content: ''; position: absolute;
+    inset: 20px; border-radius: 50%; background: #fff;
+  }
+  .donut-legend { display: flex; flex-direction: column; gap: 6px; }
+  .legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px; direction: rtl; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── TASK LIBRARY ─── */
+  .task-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .task-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .task-card:hover { border-color: var(--teal); box-shadow: 0 2px 8px rgba(15,163,163,0.12); }
+  .task-icon { font-size: 22px; margin-bottom: 8px; }
+  .task-name { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .task-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .task-dept { margin-top: 10px; }
+
+  /* ─── ALERT ─── */
+  .alert {
+    border-radius: 8px; padding: 11px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; margin-bottom: 12px;
+  }
+  .alert-warning { background: #fff4e0; color: #7a4f00; border: 1px solid #f0c040; }
+  .alert-info    { background: var(--teal-light); color: #065a5a; border: 1px solid #9FE1CB; }
+
+  /* ─── MISC ─── */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+
+  .model-pill {
+    background: var(--ice); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 12px; color: var(--slate); font-weight: 500;
+    cursor: pointer;
+  }
+  .model-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+  .stat-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+
+  select, input[type=text] {
+    font-family: inherit;
+    direction: rtl;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ─── SIDEBAR (يمين) ─── -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">م</div>
+      <div>
+        <div class="logo-text">منارة AI</div>
+        <div class="logo-sub">ذكاء اصطناعي للمؤسسات</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">سع</div>
+      <div class="user-info">
+        <div class="name">سارة العمري</div>
+        <div class="role">مدير النظام — جميع الأقسام</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-label">الرئيسية</div>
+      <div class="nav-item active" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span> لوحة التحكم
+      </div>
+      <div class="nav-item" onclick="navigate('chat')">
+        <span class="nav-icon">💬</span> المحادثة الذكية
+        <span class="nav-badge">جديد</span>
+      </div>
+      <div class="nav-item" onclick="navigate('tasks')">
+        <span class="nav-icon">📋</span> مكتبة المهام
+      </div>
+
+      <div class="nav-section-label">الحوكمة</div>
+      <div class="nav-item" onclick="navigate('budget')">
+        <span class="nav-icon">💰</span> إدارة الميزانية
+      </div>
+      <div class="nav-item" onclick="navigate('policy')">
+        <span class="nav-icon">🛡️</span> السياسات والقواعد
+      </div>
+
+      <div class="nav-section-label">التقارير</div>
+      <div class="nav-item" onclick="navigate('reports')">
+        <span class="nav-icon">📈</span> التقارير
+      </div>
+      <div class="nav-item" onclick="navigate('log')">
+        <span class="nav-icon">📝</span> سجل الاستخدام
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="dept-badge">شركة الأمل — 312 مستخدم</div>
+    </div>
+  </nav>
+
+  <!-- ─── المحتوى الرئيسي ─── -->
+  <div id="main">
+
+    <!-- الشريط العلوي -->
+    <div id="topbar">
+      <div class="topbar-title" id="page-title">لوحة التحكم</div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" onclick="navigate('log')">🔍 بحث في السجلات</button>
+        <button class="btn btn-primary" onclick="navigate('chat')">+ محادثة جديدة</button>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">سع</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         الصفحة: لوحة التحكم
+    ══════════════════════════════════════ -->
+    <div class="page active" id="page-dashboard">
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">المستخدمون النشطون هذا الشهر</div>
+          <div class="metric-value">287</div>
+          <div class="metric-sub">↑ 23 مقارنة بالشهر الماضي</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">إجمالي الاستفسارات</div>
+          <div class="metric-value">14,820</div>
+          <div class="metric-sub">↑ 18% هذا الأسبوع</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">التكلفة الشهرية (ريال)</div>
+          <div class="metric-value">9,640</div>
+          <div class="metric-sub warn">↑ 12% — 82% من الميزانية</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">مخالفات السياسة</div>
+          <div class="metric-value">3</div>
+          <div class="metric-sub warn">2 بانتظار المراجعة</div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        ⚠️ قسم <strong>المالية</strong> وصل إلى 91% من ميزانيته الشهرية. يُنصح بمراجعة الحدود أو الاستخدام.
+        <button class="btn btn-secondary" style="margin-right:auto;padding:5px 10px;font-size:12px;" onclick="navigate('budget')">عرض الميزانية ←</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- الاستخدام حسب القسم -->
+        <div class="card">
+          <div class="card-title">الاستخدام حسب القسم</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="color:var(--warning);font-weight:600">91%</span><span>المالية</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill warn" style="width:91%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="font-weight:600">67%</span><span>الموارد البشرية</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:67%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="font-weight:600">54%</span><span>التسويق</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:54%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="font-weight:600">38%</span><span>العمليات</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:38%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="font-weight:600">29%</span><span>المبيعات</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:29%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- مخطط الاستفسارات اليومية -->
+        <div class="card">
+          <div class="card-title">الاستفسارات — آخر 7 أيام</div>
+          <div class="bar-chart">
+            <div class="bar-group"><div class="bar" style="height:48px"></div><div class="bar-label">الأح</div></div>
+            <div class="bar-group"><div class="bar" style="height:30px;opacity:0.4"></div><div class="bar-label">السب</div></div>
+            <div class="bar-group"><div class="bar" style="height:80px"></div><div class="bar-label">الجم</div></div>
+            <div class="bar-group"><div class="bar" style="height:74px"></div><div class="bar-label">الخم</div></div>
+            <div class="bar-group"><div class="bar" style="height:55px"></div><div class="bar-label">الأر</div></div>
+            <div class="bar-group"><div class="bar" style="height:62px"></div><div class="bar-label">الثل</div></div>
+            <div class="bar-group"><div class="bar" style="height:48px"></div><div class="bar-label">الأث</div></div>
+          </div>
+          <div style="margin-top:14px;">
+            <div class="card-title">توزيع النماذج المستخدمة</div>
+            <div class="donut-wrap">
+              <div class="donut-legend">
+                <div class="legend-row"><div class="legend-dot" style="background:var(--teal)"></div><span>GPT-4o — 45%</span></div>
+                <div class="legend-row"><div class="legend-dot" style="background:var(--slate)"></div><span>Claude Sonnet — 25%</span></div>
+                <div class="legend-row"><div class="legend-dot" style="background:#89C2C2"></div><span>Gemini Pro — 12%</span></div>
+                <div class="legend-row"><div class="legend-dot" style="background:#C5CDD8"></div><span>أخرى — 18%</span></div>
+              </div>
+              <div class="donut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- النشاط الأخير -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">النشاط الأخير</div>
+          <button class="btn btn-ghost" onclick="navigate('log')" style="font-size:12px;">← عرض كل السجلات</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>المستخدم</th><th>القسم</th><th>المهمة</th><th>النموذج</th><th>الوقت</th><th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>خالد م.</strong></td>
+              <td><span class="badge badge-navy">المالية</span></td>
+              <td>تقرير التباين الشهري</td>
+              <td>GPT-4o</td>
+              <td style="color:var(--muted)">منذ دقيقتين</td>
+              <td><span class="badge badge-green">مكتمل</span></td>
+            </tr>
+            <tr>
+              <td><strong>رانيا ح.</strong></td>
+              <td><span class="badge badge-teal">الموارد البشرية</span></td>
+              <td>صياغة وصف وظيفي</td>
+              <td>Claude Sonnet</td>
+              <td style="color:var(--muted)">منذ 11 دقيقة</td>
+              <td><span class="badge badge-green">مكتمل</span></td>
+            </tr>
+            <tr>
+              <td><strong>عمر ف.</strong></td>
+              <td><span class="badge badge-slate">التسويق</span></td>
+              <td>نصوص حملة إعلانية بالعربية</td>
+              <td>GPT-4o</td>
+              <td style="color:var(--muted)">منذ 24 دقيقة</td>
+              <td><span class="badge badge-amber">موضوع علامة</span></td>
+            </tr>
+            <tr>
+              <td><strong>ليلى أ.</strong></td>
+              <td><span class="badge badge-navy">المالية</span></td>
+              <td>مراجعة عقد مورد</td>
+              <td>GPT-4o</td>
+              <td style="color:var(--muted)">منذ 38 دقيقة</td>
+              <td><span class="badge badge-green">مكتمل</span></td>
+            </tr>
+            <tr>
+              <td><strong>فيصل ن.</strong></td>
+              <td><span class="badge badge-teal">العمليات</span></td>
+              <td>تحليل المخزون</td>
+              <td>Gemini Pro</td>
+              <td style="color:var(--muted)">منذ ساعة</td>
+              <td><span class="badge badge-red">محظور</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /dashboard -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: المحادثة الذكية
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-chat">
+      <div class="grid-2" style="margin-bottom:14px;align-items:start;">
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="padding:14px 16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div class="model-pill">GPT-4o ▾</div>
+              <div style="font-size:13px;font-weight:600;color:var(--navy);">النموذج المستخدم</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <span class="badge badge-teal">GPT-4o</span>
+              <span class="badge badge-teal">Claude Sonnet</span>
+              <span class="badge badge-slate">Gemini Pro</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;text-align:right;">سجل المحادثات</div>
+            <div style="display:flex;flex-direction:column;">
+              <div style="padding:11px 16px;background:var(--teal-light);border-right:3px solid var(--teal);cursor:pointer;font-size:13px;text-align:right;">
+                <div style="font-weight:500;color:var(--navy)">تقرير التباين الشهري</div>
+                <div style="font-size:11px;color:var(--muted);">اليوم، 09:14</div>
+              </div>
+              <div style="padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px;text-align:right;">
+                <div style="font-weight:500;color:var(--navy)">مراجعة عقد المورد</div>
+                <div style="font-size:11px;color:var(--muted);">أمس، 16:42</div>
+              </div>
+              <div style="padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px;text-align:right;">
+                <div style="font-weight:500;color:var(--navy)">ملخص ميزانية الربع الثالث</div>
+                <div style="font-size:11px;color:var(--muted);">2 يوليو، 11:20</div>
+              </div>
+              <div style="padding:11px 16px;cursor:pointer;font-size:13px;text-align:right;">
+                <div style="font-weight:500;color:var(--navy)">استخراج بيانات الفاتورة</div>
+                <div style="font-size:11px;color:var(--muted);">30 يونيو، 14:08</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px;">
+            <div class="card-title">استخدامك — يوليو</div>
+            <div class="stat-row">
+              <span style="font-weight:600">47 / 200</span><span>الاستفسارات المستخدمة</span>
+            </div>
+            <div class="stat-row">
+              <span style="font-weight:600">148 / 500 ريال</span><span>الميزانية المستهلكة</span>
+            </div>
+            <div class="stat-row">
+              <span style="color:var(--muted)">منذ دقيقتين</span><span>آخر نشاط</span>
+            </div>
+            <div class="prog-bar" style="margin-top:10px;">
+              <div class="prog-fill" style="width:30%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- نافذة المحادثة -->
+        <div class="card" style="display:flex;flex-direction:column;gap:0;padding:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-secondary" style="font-size:12px;padding:5px 10px;">+ محادثة جديدة</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:5px 8px;">📎 إرفاق ملف</button>
+            </div>
+            <div style="font-size:13px;font-weight:600;">تقرير التباين الشهري</div>
+          </div>
+
+          <div id="chat-messages">
+            <div class="msg ai">
+              <div class="msg-avatar ai">م</div>
+              <div class="msg-bubble">مرحباً خالد! أنا جاهز لمساعدتك في مهام قسم المالية. بماذا تريد أن تبدأ اليوم؟</div>
+            </div>
+            <div class="msg user">
+              <div class="msg-avatar user">خم</div>
+              <div class="msg-bubble">هل يمكنك مساعدتي في إعداد تقرير التباين الشهري لشهر يونيو؟ سنقارن الأرقام الفعلية بالمتوقعة.</div>
+            </div>
+            <div class="msg ai">
+              <div class="msg-avatar ai">م</div>
+              <div class="msg-bubble">بالتأكيد. لإعداد تقرير التباين أحتاج إلى: (1) أرقام الميزانية التوقعية لكل مركز تكلفة، (2) المصروفات الفعلية لشهر يونيو، (3) الفئات التي تريد إبرازها.<br><br>يمكنك لصق البيانات هنا، أو رفع ملف، أو استخدام النموذج الجاهز من مكتبة المهام.</div>
+            </div>
+            <div class="msg user">
+              <div class="msg-avatar user">خم</div>
+              <div class="msg-bubble">استخدم النموذج الجاهز. سنركز على المصاريف التشغيلية وسأرسل الأرقام الآن.</div>
+            </div>
+            <div class="msg ai">
+              <div class="msg-avatar ai">م</div>
+              <div class="msg-bubble">ممتاز. أرسل البيانات متى كنت مستعداً وسأبني التحليل تلقائياً. سأشير تلقائياً إلى أي تباين يتجاوز 10%.</div>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-bottom:10px;">
+            🛡️ هذه الجلسة تستخدم GPT-4o · سياسة المالية مفعّلة · مشاركة البيانات الخارجية: <strong>معطّلة</strong>
+          </div>
+
+          <div class="chat-input-row">
+            <button class="btn btn-primary" onclick="sendChat({key:'Enter'})">إرسال ↑</button>
+            <input class="chat-input" id="chat-in" placeholder="اكتب رسالتك… (Enter للإرسال)" onkeydown="sendChat(event)">
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /chat -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: مكتبة المهام
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-tasks">
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="tab-all" onclick="filterTasks('all')">جميع المهام</button>
+        <button class="btn btn-secondary" id="tab-finance" onclick="filterTasks('المالية')">💰 المالية</button>
+        <button class="btn btn-secondary" id="tab-hr" onclick="filterTasks('الموارد البشرية')">👥 الموارد البشرية</button>
+        <button class="btn btn-secondary" id="tab-marketing" onclick="filterTasks('التسويق')">📣 التسويق</button>
+        <button class="btn btn-secondary" id="tab-ops" onclick="filterTasks('العمليات')">⚙️ العمليات</button>
+        <button class="btn btn-secondary" id="tab-sales" onclick="filterTasks('المبيعات')">🤝 المبيعات</button>
+      </div>
+      <div class="task-grid" id="task-grid"></div>
+    </div><!-- /tasks -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: إدارة الميزانية
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-budget">
+
+      <div class="metrics-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="metric-card">
+          <div class="metric-label">الميزانية الإجمالية للشركة (ريال)</div>
+          <div class="metric-value">50,000</div>
+          <div class="metric-sub">الحد الشهري</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">المستهلك حتى الآن</div>
+          <div class="metric-value">9,640</div>
+          <div class="metric-sub warn">19.3% من الميزانية الإجمالية</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">أقسام تجاوزت 80%</div>
+          <div class="metric-value">1</div>
+          <div class="metric-sub warn">المالية — يتطلب إجراءً</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="section-header">
+          <button class="btn btn-primary" style="font-size:12px;padding:6px 12px;">+ إضافة قسم</button>
+          <div class="section-title">ميزانيات الأقسام</div>
+        </div>
+
+        <div class="dept-row header">
+          <div>الحالة</div><div>الحد (ريال)</div><div>المستهلك (ريال)</div><div>الاستخدام</div><div>القسم</div>
+        </div>
+        <div class="dept-row">
+          <div><span class="badge badge-amber">قرب الحد</span></div>
+          <div>5,000</div>
+          <div style="font-weight:600;">4,550</div>
+          <div><div class="prog-bar"><div class="prog-fill warn" style="width:91%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">91% مستهلك</div></div>
+          <div class="dept-name">🏦 المالية</div>
+        </div>
+        <div class="dept-row">
+          <div><span class="badge badge-green">في المسار</span></div>
+          <div>3,000</div>
+          <div style="font-weight:600;">2,010</div>
+          <div><div class="prog-bar"><div class="prog-fill" style="width:67%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">67% مستهلك</div></div>
+          <div class="dept-name">👥 الموارد البشرية</div>
+        </div>
+        <div class="dept-row">
+          <div><span class="badge badge-green">في المسار</span></div>
+          <div>3,000</div>
+          <div style="font-weight:600;">1,620</div>
+          <div><div class="prog-bar"><div class="prog-fill" style="width:54%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">54% مستهلك</div></div>
+          <div class="dept-name">📣 التسويق</div>
+        </div>
+        <div class="dept-row">
+          <div><span class="badge badge-green">في المسار</span></div>
+          <div>2,000</div>
+          <div style="font-weight:600;">760</div>
+          <div><div class="prog-bar"><div class="prog-fill" style="width:38%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">38% مستهلك</div></div>
+          <div class="dept-name">⚙️ العمليات</div>
+        </div>
+        <div class="dept-row">
+          <div><span class="badge badge-green">في المسار</span></div>
+          <div>2,400</div>
+          <div style="font-weight:600;">700</div>
+          <div><div class="prog-bar"><div class="prog-fill" style="width:29%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">29% مستهلك</div></div>
+          <div class="dept-name">🤝 المبيعات</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px;">تعديل الحدود</button>
+          <div class="section-title">حدود المستخدمين — المالية</div>
+        </div>
+        <table>
+          <thead><tr><th>المستخدم</th><th>الدور</th><th>الاستفسارات / شهر</th><th>الميزانية (ريال)</th><th>المستهلك</th><th>إجراء</th></tr></thead>
+          <tbody>
+            <tr><td>خالد م.</td><td><span class="badge badge-slate">محلل</span></td><td>200</td><td>500</td><td><span style="font-weight:600;color:var(--warning)">430 ريال</span></td><td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">تعديل</button></td></tr>
+            <tr><td>ليلى أ.</td><td><span class="badge badge-slate">محلل</span></td><td>200</td><td>500</td><td><span style="font-weight:600;">210 ريال</span></td><td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">تعديل</button></td></tr>
+            <tr><td>نور ك.</td><td><span class="badge badge-navy">مدير</span></td><td>400</td><td>1,200</td><td><span style="font-weight:600;">580 ريال</span></td><td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">تعديل</button></td></tr>
+            <tr><td>طارق س.</td><td><span class="badge badge-slate">محلل</span></td><td>200</td><td>500</td><td><span style="font-weight:600;color:var(--danger)">498 ريال</span></td><td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">تعديل</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /budget -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: السياسات والقواعد
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-policy">
+
+      <div class="alert alert-info" style="margin-bottom:16px;">
+        🛡️ تُطبَّق السياسات على مستوى القسم والدور الوظيفي. جميع التفاعلات مسجّلة وقابلة للتدقيق.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">القواعد العامة</div>
+          <div class="rule-row">
+            <div>
+              <div style="font-size:13px;font-weight:500;">حظر مشاركة البيانات الخارجية</div>
+              <div style="font-size:12px;color:var(--muted);">منع المستخدمين من مشاركة بيانات الشركة مع خدمات خارجية</div>
+            </div>
+            <div class="toggle on" onclick="toggleRule(this)"></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <div style="font-size:13px;font-weight:500;">تسجيل كامل للتدقيق</div>
+              <div style="font-size:12px;color:var(--muted);">حفظ كل تفاعل مع النصوص الكاملة للمحادثة</div>
+            </div>
+            <div class="toggle on" onclick="toggleRule(this)"></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <div style="font-size:13px;font-weight:500;">تنبيهات تجاوز الميزانية</div>
+              <div style="font-size:12px;color:var(--muted);">إخطار المدير عند وصول قسم إلى 80% من ميزانيته</div>
+            </div>
+            <div class="toggle on" onclick="toggleRule(this)"></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <div style="font-size:13px;font-weight:500;">السماح بتوليد الصور</div>
+              <div style="font-size:12px;color:var(--muted);">إتاحة توليد الصور عبر النماذج المعتمدة</div>
+            </div>
+            <div class="toggle off" onclick="toggleRule(this)"></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <div style="font-size:13px;font-weight:500;">السماح بالاستخدام الشخصي</div>
+              <div style="font-size:12px;color:var(--muted);">إتاحة الاستفسارات خارج فئات المهام المحددة</div>
+            </div>
+            <div class="toggle off" onclick="toggleRule(this)"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">النماذج المعتمدة</div>
+          <table>
+            <thead><tr><th>النموذج</th><th>المزود</th><th>المالية</th><th>الموارد البشرية</th><th>الكل</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>GPT-4o</strong></td><td style="color:var(--muted)">OpenAI</td>
+                <td><span class="badge badge-green">✓</span></td>
+                <td><span class="badge badge-green">✓</span></td>
+                <td><span class="badge badge-green">✓</span></td>
+              </tr>
+              <tr>
+                <td><strong>Claude Sonnet</strong></td><td style="color:var(--muted)">Anthropic</td>
+                <td><span class="badge badge-green">✓</span></td>
+                <td><span class="badge badge-green">✓</span></td>
+                <td><span class="badge badge-green">✓</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Pro</strong></td><td style="color:var(--muted)">Google</td>
+                <td><span class="badge badge-red">✗</span></td>
+                <td><span class="badge badge-green">✓</span></td>
+                <td><span class="badge badge-amber">جزئي</span></td>
+              </tr>
+              <tr>
+                <td><strong>DALL-E 3</strong></td><td style="color:var(--muted)">OpenAI</td>
+                <td><span class="badge badge-red">✗</span></td>
+                <td><span class="badge badge-red">✗</span></td>
+                <td><span class="badge badge-red">✗</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title">مخالفات السياسة الأخيرة</div>
+        <table>
+          <thead><tr><th>المستخدم</th><th>القسم</th><th>المخالفة</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>عمر ف.</td><td><span class="badge badge-slate">التسويق</span></td>
+              <td>محاولة استخدام DALL-E 3 (غير معتمد)</td>
+              <td style="color:var(--muted)">5 يوليو، 09:48</td>
+              <td><span class="badge badge-amber">بانتظار المراجعة</span></td>
+              <td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">مراجعة</button></td>
+            </tr>
+            <tr>
+              <td>فيصل ن.</td><td><span class="badge badge-teal">العمليات</span></td>
+              <td>استفسار محظور — بيانات مورّد خارجي مرفقة</td>
+              <td style="color:var(--muted)">4 يوليو، 14:22</td>
+              <td><span class="badge badge-amber">بانتظار المراجعة</span></td>
+              <td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">مراجعة</button></td>
+            </tr>
+            <tr>
+              <td>هند أ.</td><td><span class="badge badge-navy">المالية</span></td>
+              <td>Gemini Pro محظور لقسم المالية</td>
+              <td style="color:var(--muted)">3 يوليو، 11:05</td>
+              <td><span class="badge badge-green">تم الحل</span></td>
+              <td><button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;">عرض</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /policy -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: التقارير
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-reports">
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">الاستفسارات هذا الشهر</div>
+          <div class="metric-value">14,820</div>
+          <div class="metric-sub">↑ 18% مقارنة بيونيو</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">متوسط وقت الاستجابة</div>
+          <div class="metric-value">1.4s</div>
+          <div class="metric-sub">↓ تحسّن 0.2 ثانية</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">التكلفة لكل استفسار (ريال)</div>
+          <div class="metric-value">0.65</div>
+          <div class="metric-sub">متوسط جميع النماذج</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">الساعات الموفّرة (تقديري)</div>
+          <div class="metric-value">740h</div>
+          <div class="metric-sub">بناءً على أنواع المهام</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">أكثر المهام استخداماً</div>
+          <table>
+            <thead><tr><th>المهمة</th><th>القسم</th><th>الاستفسارات</th><th>النسبة</th></tr></thead>
+            <tbody>
+              <tr><td>إعداد التقارير</td><td><span class="badge badge-navy">المالية</span></td><td>3,210</td><td>21.7%</td></tr>
+              <tr><td>صياغة الرسائل</td><td><span class="badge badge-slate">الكل</span></td><td>2,840</td><td>19.2%</td></tr>
+              <tr><td>الأوصاف الوظيفية</td><td><span class="badge badge-teal">الموارد البشرية</span></td><td>1,920</td><td>12.9%</td></tr>
+              <tr><td>نصوص الحملات</td><td><span class="badge badge-slate">التسويق</span></td><td>1,650</td><td>11.1%</td></tr>
+              <tr><td>تحليل البيانات</td><td><span class="badge badge-navy">المالية</span></td><td>1,400</td><td>9.4%</td></tr>
+              <tr><td>أخرى</td><td>—</td><td>3,800</td><td>25.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-title">تطور التكلفة — آخر 6 أشهر (ريال)</div>
+          <div class="bar-chart" style="height:120px;margin-bottom:10px;">
+            <div class="bar-group"><div class="bar" style="height:55px;background:var(--slate)"></div><div class="bar-label">فبر</div></div>
+            <div class="bar-group"><div class="bar" style="height:60px;background:var(--slate)"></div><div class="bar-label">مار</div></div>
+            <div class="bar-group"><div class="bar" style="height:70px;background:var(--slate)"></div><div class="bar-label">إبر</div></div>
+            <div class="bar-group"><div class="bar" style="height:78px;background:var(--slate)"></div><div class="bar-label">ماي</div></div>
+            <div class="bar-group"><div class="bar" style="height:88px;background:var(--slate)"></div><div class="bar-label">يون</div></div>
+            <div class="bar-group"><div class="bar" style="height:100px"></div><div class="bar-label" style="color:var(--teal);font-weight:600">يول</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);text-align:center;">من 5,200 إلى 9,640 ريال خلال 6 أشهر</div>
+
+          <div style="margin-top:16px;">
+            <div class="card-title">تصدير التقارير</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-secondary" style="font-size:12px;">📥 تحميل PDF</button>
+              <button class="btn btn-secondary" style="font-size:12px;">📊 تصدير Excel</button>
+              <button class="btn btn-secondary" style="font-size:12px;">📧 إرسال للرئيس التنفيذي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /reports -->
+
+
+    <!-- ══════════════════════════════════════
+         الصفحة: سجل الاستخدام
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-log">
+
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;direction:rtl;">
+        <input type="text" placeholder="🔍  بحث بالمستخدم أو المهمة أو المحتوى…" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--navy);background:#fff;outline:none;font-family:inherit;text-align:right;">
+        <select style="padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--navy);background:#fff;outline:none;font-family:inherit;">
+          <option>جميع الأقسام</option>
+          <option>المالية</option><option>الموارد البشرية</option><option>التسويق</option><option>العمليات</option><option>المبيعات</option>
+        </select>
+        <select style="padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--navy);background:#fff;outline:none;font-family:inherit;">
+          <option>جميع الحالات</option>
+          <option>مكتمل</option><option>موضوع علامة</option><option>محظور</option>
+        </select>
+        <button class="btn btn-secondary">تصفية</button>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="log-row header">
+          <div>الرقم</div><div>المستخدم</div><div>القسم</div><div>المهمة / الاستفسار</div><div>الوقت</div><div>الحالة</div>
+        </div>
+        <div class="log-row">
+          <div style="color:var(--muted);font-size:11px;">#14820</div>
+          <div><strong>خالد م.</strong></div>
+          <div><span class="badge badge-navy">المالية</span></div>
+          <div style="color:var(--muted)">تقرير التباين الشهري — مقارنة الفعلي بالمتوقع Q2</div>
+          <div style="color:var(--muted);font-size:11px;">09:14</div>
+          <div><span class="badge badge-green">مكتمل</span></div>
+        </div>
+        <div class="log-row">
+          <div style="color:var(--muted);font-size:11px;">#14819</div>
+          <div><strong>رانيا ح.</strong></div>
+          <div><span class="badge badge-teal">الموارد البشرية</span></div>
+          <div style="color:var(--muted)">وصف وظيفي — مدير منتج أول، ثنائي اللغة</div>
+          <div style="color:var(--muted);font-size:11px;">09:03</div>
+          <div><span class="badge badge-green">مكتمل</span></div>
+        </div>
+        <div class="log-row" style="background:#fffbf0;">
+          <div style="color:var(--muted);font-size:11px;">#14818</div>
+          <div><strong>عمر ف.</strong></div>
+          <div><span class="badge badge-slate">التسويق</span></div>
+          <div style="color:var(--muted)">طلب توليد صورة — DALL-E 3 (محظور بموجب السياسة)</div>
+          <div style="color:var(--muted);font-size:11px;">08:48</div>
+          <div><span class="badge badge-amber">موضوع علامة</span></div>
+        </div>
+        <div class="log-row">
+          <div style="color:var(--muted);font-size:11px;">#14817</div>
+          <div><strong>ليلى أ.</strong></div>
+          <div><span class="badge badge-navy">المالية</span></div>
+          <div style="color:var(--muted)">مراجعة اتفاقية عدم إفصاح مع مورّد — 4 صفحات</div>
+          <div style="color:var(--muted);font-size:11px;">08:31</div>
+          <div><span class="badge badge-green">مكتمل</span></div>
+        </div>
+        <div class="log-row" style="background:#fff5f5;">
+          <div style="color:var(--muted);font-size:11px;">#14816</div>
+          <div><strong>فيصل ن.</strong></div>
+          <div><span class="badge badge-teal">العمليات</span></div>
+          <div style="color:var(--muted)">تحليل مخزون — قائمة موردين خارجيين مرفقة (محظور)</div>
+          <div style="color:var(--muted);font-size:11px;">أمس</div>
+          <div><span class="badge badge-red">محظور</span></div>
+        </div>
+        <div class="log-row">
+          <div style="color:var(--muted);font-size:11px;">#14815</div>
+          <div><strong>سارة م.</strong></div>
+          <div><span class="badge badge-slate">التسويق</span></div>
+          <div style="color:var(--muted)">نصوص حملة رمضان بالعربية — 3 نسخ</div>
+          <div style="color:var(--muted);font-size:11px;">أمس</div>
+          <div><span class="badge badge-green">مكتمل</span></div>
+        </div>
+        <div class="log-row">
+          <div style="color:var(--muted);font-size:11px;">#14814</div>
+          <div><strong>نور ك.</strong></div>
+          <div><span class="badge badge-navy">المالية</span></div>
+          <div style="color:var(--muted)">مسودة عرض مجلس الإدارة — ملخص نتائج النصف الأول</div>
+          <div style="color:var(--muted);font-size:11px;">أمس</div>
+          <div><span class="badge badge-green">مكتمل</span></div>
+        </div>
+        <div style="padding:12px 16px;text-align:center;">
+          <button class="btn btn-secondary" style="font-size:12px;">تحميل المزيد من السجلات</button>
+        </div>
+      </div>
+    </div><!-- /log -->
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+const PAGES = {
+  'dashboard': 'لوحة التحكم',
+  'chat':      'المحادثة الذكية',
+  'tasks':     'مكتبة المهام',
+  'budget':    'إدارة الميزانية',
+  'policy':    'السياسات والقواعد',
+  'reports':   'التقارير',
+  'log':       'سجل الاستخدام'
+};
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + page + "'"))
+      n.classList.add('active');
+  });
+  document.getElementById('page-title').textContent = PAGES[page] || page;
+}
+
+function toggleRule(el) {
+  el.classList.toggle('on');
+  el.classList.toggle('off');
+}
+
+function sendChat(e) {
+  if (e.key !== 'Enter') return;
+  const input = document.getElementById('chat-in');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgs = document.getElementById('chat-messages');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.innerHTML = '<div class="msg-avatar user">خم</div><div class="msg-bubble">' + text.replace(/</g,'&lt;') + '</div>';
+  msgs.appendChild(userMsg);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const aiMsg = document.createElement('div');
+    aiMsg.className = 'msg ai';
+    aiMsg.innerHTML = '<div class="msg-avatar ai">م</div><div class="msg-bubble">مفهوم، أعالج طلبك الآن. هذه الجلسة محمية بسياسة المالية — لن تغادر أي بيانات المنصة.</div>';
+    msgs.appendChild(aiMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 800);
+}
+
+const TASKS = [
+  { name:'تقرير التباين', dept:'المالية', icon:'📊', desc:'مقارنة الأرقام الفعلية بالمتوقعة لأي فترة مع إبراز التباينات تلقائياً.' },
+  { name:'استخراج بيانات الفواتير', dept:'المالية', icon:'🧾', desc:'استخراج بيانات منظّمة من الفواتير PDF أو الصور بشكل جماعي.' },
+  { name:'مراجعة العقود', dept:'المالية', icon:'📄', desc:'مراجعة عقود الموردين والعملاء للكشف عن البنود والمخاطر الجوهرية.' },
+  { name:'الوصف الوظيفي', dept:'الموارد البشرية', icon:'👤', desc:'صياغة أوصاف وظيفية ثنائية اللغة (عربي/إنجليزي) حسب المنصب.' },
+  { name:'خطة الإدماج الوظيفي', dept:'الموارد البشرية', icon:'🗓️', desc:'إعداد خطة إدماج منظّمة لـ 30-60-90 يوم للموظف الجديد.' },
+  { name:'استبيان الموظفين', dept:'الموارد البشرية', icon:'📝', desc:'تصميم استبيان دوري بمقاييس تقييمية وأسئلة مفتوحة.' },
+  { name:'نصوص الحملات', dept:'التسويق', icon:'✍️', desc:'كتابة محتوى تسويقي بالعربية والإنجليزية للسوشيال ميديا والبريد والإعلانات.' },
+  { name:'تحليل المنافسين', dept:'التسويق', icon:'🔍', desc:'تحليل منظّم للمنافس: التموضع، التسعير، والرسائل التسويقية.' },
+  { name:'النشرة الإخبارية', dept:'التسويق', icon:'📧', desc:'صياغة نشرة بريدية ثنائية اللغة بعنوان ومحتوى ودعوة للعمل.' },
+  { name:'تحليل المخزون', dept:'العمليات', icon:'📦', desc:'تحليل مستويات المخزون والإشارة إلى العناصر الراكدة أو الحرجة.' },
+  { name:'توثيق العمليات', dept:'العمليات', icon:'⚙️', desc:'توثيق خطوات سير العمل بلغة واضحة وبسيطة.' },
+  { name:'محضر الاجتماع', dept:'العمليات', icon:'🗒️', desc:'تحويل نقاط النقاش إلى محضر اجتماع منظّم ومهيكل.' },
+  { name:'مسودة العرض التقديمي', dept:'المبيعات', icon:'🤝', desc:'صياغة عرض تقديمي للعميل مع ملخص تنفيذي ونطاق عمل وجدول أسعار.' },
+  { name:'رسالة متابعة', dept:'المبيعات', icon:'📬', desc:'كتابة رسائل متابعة مخصّصة عقب مكالمات المبيعات أو العروض.' },
+  { name:'ردود على الاعتراضات', dept:'المبيعات', icon:'💡', desc:'إعداد ردود موجزة على اعتراضات العملاء الشائعة لكل منتج.' },
+];
+
+const DEPT_TABS = {
+  'all': 'all',
+  'المالية': 'finance',
+  'الموارد البشرية': 'hr',
+  'التسويق': 'marketing',
+  'العمليات': 'ops',
+  'المبيعات': 'sales'
+};
+
+function filterTasks(dept) {
+  const grid = document.getElementById('task-grid');
+  const filtered = dept === 'all' ? TASKS : TASKS.filter(t => t.dept === dept);
+
+  document.querySelectorAll('[id^=tab-]').forEach(b => {
+    b.classList.remove('btn-primary');
+    b.classList.add('btn-secondary');
+  });
+  const key = Object.entries(DEPT_TABS).find(([k]) => k === dept);
+  const tabId = 'tab-' + (key ? key[1] : 'all');
+  const tabEl = document.getElementById(tabId);
+  if (tabEl) { tabEl.classList.add('btn-primary'); tabEl.classList.remove('btn-secondary'); }
+
+  const colors = { 'المالية':'badge-navy', 'الموارد البشرية':'badge-teal', 'التسويق':'badge-slate', 'العمليات':'badge-amber', 'المبيعات':'badge-green' };
+
+  grid.innerHTML = filtered.map(t => `
+    <div class="task-card">
+      <div class="task-icon">${t.icon}</div>
+      <div class="task-name">${t.name}</div>
+      <div class="task-desc">${t.desc}</div>
+      <div class="task-dept"><span class="badge ${colors[t.dept]||'badge-navy'}">${t.dept}</span></div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-primary" style="font-size:12px;padding:6px 10px;width:100%;" onclick="navigate('chat')">استخدام هذه المهمة ←</button>
+      </div>
+    </div>`).join('');
+}
+
+filterTasks('all');
+</script>
+</body>
+</html>
